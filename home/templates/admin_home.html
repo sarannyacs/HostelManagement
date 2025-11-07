@@ -1,0 +1,165 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Admin Dashboard</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #6a11cb, #ff6ec4);
+        min-height: 100vh;
+        color: white;
+        font-family: "Poppins", sans-serif;
+      }
+
+      h2 {
+        text-align: center;
+        font-weight: 600;
+        margin-top: 30px;
+        letter-spacing: 1px;
+      }
+
+      .btn-primary {
+        background-color: #ff6ec4;
+        border: none;
+        margin: 20px;
+        transition: 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background-color: #6a11cb;
+        transform: scale(1.05);
+      }
+
+      /* Offcanvas Sidebar */
+      .offcanvas-body {
+        background: linear-gradient(180deg, #6a11cb, #ff6ec4);
+        color: white;
+      }
+
+      .offcanvas-header {
+        background-color: #51167e;
+        color: white;
+      }
+
+      .offcanvas a {
+        text-decoration: none;
+        color: white;
+        transition: 0.3s ease;
+      }
+
+      .offcanvas a:hover {
+        color: #ffe9ff;
+        transform: translateX(8px);
+      }
+
+      /* Welcome Section */
+      .admin {
+        text-align: center;
+        margin-top: 50px;
+      }
+
+      .admin p {
+        color: #fff;
+        font-size: 1.1rem;
+      }
+
+      .admin a {
+        display: inline-block;
+        background-color: white;
+        color: #6a11cb;
+        font-weight: 600;
+        padding: 8px 20px;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: 0.3s ease;
+      }
+
+      .admin a:hover {
+        background-color: #6a11cb;
+        color: white;
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Sidebar Button -->
+    <button
+      class="btn btn-primary"
+      type="button"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#offcanvasScrolling"
+      aria-controls="offcanvasScrolling"
+    >
+      <i class="bi bi-list-ul"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div
+      class="offcanvas offcanvas-start"
+      data-bs-scroll="true"
+      data-bs-backdrop="false"
+      tabindex="-1"
+      id="offcanvasScrolling"
+      aria-labelledby="offcanvasScrollingLabel"
+    >
+      <div class="offcanvas-header">
+        <h5
+          style="font-family: Georgia, 'Times New Roman', Times, serif;"
+          class="offcanvas-title"
+          id="offcanvasScrollingLabel"
+        >
+          Admin Panel
+        </h5>
+        <button
+          type="button"
+          class="btn-close text-reset"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body">
+        <a href="{% url 'add_student' %}"><h5><i class="bi bi-house-door"></i> ROOMS</h5></a>
+        <hr />
+        <a href="{% url 'complaints' %}"><h5><i class="bi bi-chat-dots"></i> COMPLAINTS</h5></a>
+        <hr />
+        <a href="{% url 'add_announcement' %}"><h5><i class="bi bi-megaphone"></i> ANNOUNCEMENTS</h5></a>
+        <hr />
+        <a href="{% url 'upload_stud' %}"><h5><i class="bi bi-person-plus"></i> ADD STUDENTS</h5></a>
+        <hr />
+        <a href="{% url 'logout_view' %}">
+          <h5 style="color: #ffb3b3;"><i class="bi bi-box-arrow-right"></i> Logout</h5>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin">
+      <h2>WELCOME ADMIN <i class="bi bi-person-fill"></i></h2>
+      <p>Email: <strong>{{ request.session.Email }}</strong></p>
+      <a href="{% url 'logout_view' %}"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+    ></script>
+  </body>
+</html>
